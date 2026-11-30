@@ -3,32 +3,112 @@
     <head>
         <meta charset="utf-8">
         <title>Pre-Launch</title>
-        <style>
-            *, *::before, *::after { box-sizing: border-box; }
-
-            html, body {
-            margin: 0;
-            width: 1920px;
-            height: 1080px;
-            overflow: hidden;
-            }
-
-            body {
-            background:
-                radial-gradient(ellipse at 50% 120%, #3A0E12 0%, rgba(58, 14, 18, 0) 60%),
-                #0B0506;
-            color: #F7E8E4;
-            }
-        </style>
+        <link rel="stylesheet" href="./start-styles.css" />
     </head>
 
     <body>
+        <div class="page-container">
+            <div class="top-bar">
+                <div class="identity">
+                    <div class="mission-patch"></div>
+                    <div class="identity-text">
+                        <span class="eyebrow">Mission Control</span>
+                        <span class="channel-name">hollyngrade</span>
+                    </div>
+                </div>
 
-        <!-- your scene goes here -->
+                <div class="status-indicator">
+                    <div class="light"></div>
+                    <span class="eyebrow text-white">Pre-Launch</span>
+                </div>
+            </div>
+
+            <main>
+
+                <div class="left-column">
+                    <div class="program-info boxed">
+                        <div class="program-block">
+                            <span class="eyebrow">Program</span>
+                            <span class="block-title">
+                                The Six Campaigns
+                            </span>
+                            <span class="block-desc">
+                                Complete 6 campaigns in 2026.
+
+                                <ul class="tags full-highlight">
+                                    <li class="completed"><span>CONTROL</span></li>
+                                    <li class="completed"><span>CONTROL: RESONANT</span></li>
+                                    <li class="completed"><span>Eternal Threads</span></li>
+                                    <li class="completed"><span>The Last Campfire</span></li>
+                                    <li class="in-progress"><span>Clair Obscur</span></li>
+                                    <li><span>The Quarry</span></li>
+                                </ul>
+                            </span>
+                        </div>
+
+                        <hr/>
+
+                        <div class="program-block" style="margin-top: 20px;">
+                            <span class="eyebrow">Objectives</span>
+                            <span class="block-desc">
+
+                                <ul class="tags full-highlight">
+                                    <li class="completed"><span>The Last Campfire</span></li>
+                                    <li class="in-progress"><span>Clair Obscur</span></li>
+                                    <li><span>The Quarry</span></li>
+                                </ul>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-column">
+                    <span class="eyebrow">T-Minus</span>
+                    <span class="countdown">02:32</span>
+                    <span class="countdown-caption">Running pre-flight checks<span class="dot-dot-dot">...</span></span>
+
+                    <div class="mission-info boxed">
+                        <span class="eyebrow">Today's Mission</span>
+                        <span class="game-title">[Game!!!]</span>
+                        <span class="sub-info"></span>
+                    </div>
+
+                </div>
+
+                <div class="right-column">
+                    <div class="crew-section boxed">
+                        <div class="crew-top">
+                            <span>Crew Monitor · Cam 02</span>
+                            <div class="crew-live">
+                                <div class="light"></div>
+                                LIVE
+                            </div>
+                        </div>
+
+                        <div class="crew-cam">
+
+                        </div>
+
+                        <div class="crew-bottom">
+                            <span>Co-pilot</span>
+                            <div class="crew-label">
+                                BOOTH
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer>
+                <span class="eyebrow">All systems go</span>
+                <span class="separator">·</span>
+                <span class="eyebrow text-white">Stream starting soon</span>
+            </footer>
+        </div>
 
         <!-- <script src="config.js"></script> -->
         <script>
-            // your scene JS
         </script>
     </body>
 </html>
