@@ -1,0 +1,129 @@
+{
+    "mission": {
+        "title": "",
+        "subtitle": ""
+    },
+    "program": {
+        "title": "The Six Campaigns",
+        "description": "Complete 6 campaigns in 2026.",
+        "checkpoints": [
+            {
+                "item": "CONTROL",
+                "done": true,
+                "in_progress": false,
+                "objectives": []
+            },
+            {
+                "item": "CONTROL: RESONANT",
+                "done": true,
+                "in_progress": false,
+                "objectives": []
+            },
+            {
+                "item": "Eternal Threads",
+                "done": true,
+                "in_progress": false,
+                "objectives": []
+            },
+            {
+                "item": "The Last Campfire",
+                "done": true,
+                "in_progress": false,
+                "objectives": []
+            },
+            {
+                "item": "Shadow of the Colossus",
+                "done": false,
+                "in_progress": true,
+                "objectives": [
+                    {
+                        "item": "Valus",
+                        "done": true,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Quadratus",
+                        "done": true,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Gaius",
+                        "done": true,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Phaedra",
+                        "done": false,
+                        "in_progress": true
+                    },
+                    {
+                        "item": "Avion",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Barba",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Hydrus",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Kuromori",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Basaran",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Dirge",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Celosia",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Pelagia",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Phalanx",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Cenobia",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Argus",
+                        "done": false,
+                        "in_progress": false
+                    },
+                    {
+                        "item": "Malus",
+                        "done": false,
+                        "in_progress": false
+                    }
+                ]
+            },
+            {
+                "item": "The Quarry",
+                "done": false,
+                "in_progress": false,
+                "objectives": []
+            }
+        ]
+    }
+}

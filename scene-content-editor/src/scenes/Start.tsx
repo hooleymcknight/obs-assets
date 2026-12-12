@@ -1,71 +1,15 @@
+import { useState } from 'react';
+import TopBar from './components/topBar';
 import './styles/Start.css';
 
+import data from './data/start.json';
+
 export default function Start () {
-    //
+    const [editing, setEditing] = useState<boolean>(true);
 
     return (
         <div className="page-container">
-            <div className="top-bar">
-                <div className="identity">
-                    <div className="mission-patch">
-                        <svg xmlns="http://www.w3.org/2000/svg" xmlns-xlink="http://www.w3.org/1999/xlink" viewBox="-60 -45 1020 895" width="120" role="img" aria-label="hollyngrade mission patch">
-                            <defs>
-                                <clipPath id="patch-inside">
-                                    <polygon points="450,211 740,715 160,715" />
-                                </clipPath>
-
-                                <path id="patch-left"   d="M 95,752 L 450,135" />
-                                <path id="patch-right"  d="M 450,135 L 805,752" />
-                                <path id="patch-bottom" d="M 95,752 L 805,752" />
-                            </defs>
-
-                            <path
-                                d="M -18,783
-                                L 420,22   Q 450,-30 480,22
-                                L 918,783  Q 948,835 888,835
-                                L 12,835   Q -48,835 -18,783 Z"
-                                fill="#000000"
-                                stroke="#4A1A1E"
-                                stroke-width="6"
-                            />
-
-                            <image
-                                href="./assets/patch/patch-lines.png"
-                                x="250px" y="370px" width="420" height="420"
-                                clip-path="url(#patch-inside)"
-                            />
-
-                            <g fill="none" stroke="#F7E8E4" stroke-linejoin="round">
-                                <polygon points="450,60 870,790 30,790" stroke-width="14" />
-                                <polygon points="450,211 740,715 160,715" stroke-width="10" />
-                            </g>
-
-                            <g
-                                font-family="'Barlow Condensed', sans-serif"
-                                font-weight="700"
-                                font-size="48"
-                                letter-spacing="8"
-                                fill="#F7E8E4"
-                                text-anchor="middle"
-                                dominant-baseline="middle"
-                            >
-                                <text><textPath href="#patch-left"   startOffset="50%"><tspan dy="10">HOLLYN</tspan></textPath></text>
-                                <text><textPath href="#patch-right"  startOffset="50%"><tspan dy="10">BOOTH</tspan></textPath></text>
-                                <text><textPath href="#patch-bottom" startOffset="50%"><tspan dy="10">HOLLYNGRADE</tspan></textPath></text>
-                            </g>
-                        </svg>
-                    </div>
-                    <div className="identity-text">
-                        <span className="eyebrow">Mission Control</span>
-                        <span className="channel-name">hollyngrade</span>
-                    </div>
-                </div>
-
-                <div className="status-indicator">
-                    <div className="light"></div>
-                    <span className="eyebrow text-white">Pre-Launch</span>
-                </div>
-            </div>
+            <TopBar status="Pre-Launch" />
 
             <main>
 
@@ -74,19 +18,60 @@ export default function Start () {
                         <div className="program-block">
                             <span className="eyebrow">Program</span>
                             <span className="block-title">
-                                The Six Campaigns
+                                { editing ? 
+                                    <input
+                                        id="program-title"
+                                        onChange={() => {console.log('')}}
+                                        placeholder="Program name"
+                                        defaultValue={data.program.title || ''}
+                                    />
+                                :
+                                    <>{data.program.title}</>
+                                }
                             </span>
                             <span className="block-desc">
-                                Complete 6 campaigns in 2026.
+                                { editing ?
+                                    <>
+                                        <input
+                                            id="program-desc"
+                                            onChange={() => {console.log('')}}
+                                            placeholder="Program description"
+                                            defaultValue={data.program.description || ''}
+                                        />
 
-                                <ul className="tags full-highlight">
-                                    <li className="completed"><span>CONTROL</span></li>
-                                    <li className="completed"><span>CONTROL: RESONANT</span></li>
-                                    <li className="completed"><span>Eternal Threads</span></li>
-                                    <li className="completed"><span>The Last Campfire</span></li>
-                                    <li className="in-progress"><span>Shadow of the Colossus</span></li>
-                                    <li><span>The Quarry</span></li>
-                                </ul>
+                                            <ul className="tags full-highlight editing">
+                                                {data.program.checkpoints.map(x =>
+                                                    <li>
+                                                        <div className="input-group">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                                            <input type="checkbox" />
+                                                        </div>
+                                                        <div className="input-group">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
+                                                            <input type="checkbox" />
+                                                        </div>
+                                                        
+                                                        <input type="text"
+                                                            onChange={() => {console.log('')}}
+                                                            placeholder="Program checkpoint"
+                                                            defaultValue={x.item}
+                                                        />
+                                                    </li>
+                                                )}
+                                            </ul>
+                                    </>
+                                :
+                                    <>
+                                        {data.program.description}
+
+                                        <ul className="tags full-highlight">
+                                            {data.program.checkpoints.map(x => 
+                                                <li className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><span>{x.item}</span></li>
+                                            )}
+                                        </ul>
+                                    </>
+                                }
+                                
                             </span>
                         </div>
 

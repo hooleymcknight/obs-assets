@@ -184,6 +184,10 @@ ul.icons li {
 ul.tags {
     padding-inline-start: 50px;
 
+    &.editing li::before {
+        display: none;
+    }
+
     &.full-highlight {
         padding-inline-start: 0;
 
@@ -415,5 +419,48 @@ footer {
 
     .separator {
         margin: 0 12px;
+    }
+}
+
+/** INPUTS **/
+
+input {
+    width: 100%;
+    padding: 4px 8px;
+    /* text-wrap: wrap; // this isnt really working. it's fine as is for now. */
+}
+
+input#program-title {
+    font-size: 22px;
+}
+
+input#program-desc {
+    font-size: 18px;
+}
+
+input[type="checkbox"] {
+    margin: 0;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+    margin-right: 10px;
+    justify-content: space-between;
+    row-gap: 2px;
+}
+
+ul.tags.full-highlight.editing li {
+    padding-inline-start: 0px;
+    font-size: 16px;
+
+    &:not(:first-child) svg {
+        display: none;
+    }
+
+    &:first-child svg {
+        margin-top: -16px;
     }
 }
