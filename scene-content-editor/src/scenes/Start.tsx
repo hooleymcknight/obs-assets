@@ -18,7 +18,7 @@ type ProgramCheckpoint = {
 }
 
 export default function Start () {
-    const [editing, setEditing] = useState<boolean>(true);
+    const [editing, setEditing] = useState<boolean>(false);
     const [selectedProgramCheckpoint, setSelectedProgramCheckpoint] = useState<ProgramCheckpoint | null>(data.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null);
 
     return (
