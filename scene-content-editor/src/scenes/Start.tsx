@@ -4,6 +4,18 @@ import './styles/Start.css';
 
 import data from './data/start.json';
 
+type StartData = {
+    mission: {
+        title: string;
+        subtitle: string;
+    };
+    program: {
+        title: string;
+        description: string;
+        checkpoints: ProgramCheckpoint[];
+    }
+}
+
 type Objective = {
     item: string;
     done: boolean;
@@ -18,30 +30,20 @@ type ProgramCheckpoint = {
 }
 
 export default function Start () {
+    const [missionData, setMissionData] = useState<StartData>(data);
     const [editing, setEditing] = useState<boolean>(true);
     const [selectedProgramCheckpoint, setSelectedProgramCheckpoint] = useState<ProgramCheckpoint | null>(data.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null);
 
     const saveDataGoLive = () => {
-        const allInputs = Array.from(document.querySelectorAll('input[id*="data-"]'));
+        const allInputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[id*="data-"]'));
         let newData = data;
-        
-        for (const input of allInputs) {
-            // console.log(input.value);
-            const props = input.id.replace('data-', '').split('-');
-            let step = data;
-            for (const prop of props) {
-                step = step[prop] // this errors in ts. probably lack of object form. maybe variable property issue.
-            }
 
-            //
+        newData.mission.title = allInputs.find(x => x.id === 'mission-title')?.value || '';
+        newData.mission.subtitle = allInputs.find(x => x.id === 'mission-subtitle')?.value || '';
 
-        }
-
-        // newData.mission.title = allInputs.find(x => x.id === 'mission-title')?.value || '';
-        // newData.mission.subtitle = allInputs.find(x => x.id === 'mission-subtitle')?.value || '';
-
-        // newData.program.title = allInputs.find(x => x.id === 'program-title')?.value || '';
-        // newData.program.description = allInputs.find(x => x.id === 'program-description')?.value || '';
+        newData.program.title = allInputs.find(x => x.id === 'program-title')?.value || '';
+        newData.program.description = allInputs.find(x => x.id === 'program-description')?.value || '';
+        // help 
     }
 
     return (
@@ -60,10 +62,10 @@ export default function Start () {
                                         id="data-program-title"
                                         onChange={() => { console.log(''); }}
                                         placeholder="Program name"
-                                        defaultValue={data.program.title || ''}
+                                        defaultValue={missionData.program.title || ''}
                                     />
                                 :
-                                    <>{data.program.title}</>
+                                    <>{missionData.program.title}</>
                                 }
                             </span>
                             <span className="block-desc">
@@ -73,37 +75,37 @@ export default function Start () {
                                             id="data-program-description"
                                             onChange={() => { console.log(''); }}
                                             placeholder="Program description"
-                                            defaultValue={data.program.description || ''}
+                                            defaultValue={missionData.program.description || ''}
                                         />
 
-                                            <ul className="tags full-highlight">
-                                                {data.program.checkpoints.map((x, idx) =>
-                                                    <li key={x.item}>
-                                                        <div className="input-group">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
-                                                            <input type="checkbox" className="done-check" defaultChecked={x.done} />
-                                                        </div>
-                                                        <div className="input-group">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
-                                                            <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
-                                                        </div>
-                                                        
-                                                        <input type="text"
-                                                            id={`data-program-checkpoints-${idx}`}
-                                                            onChange={() => { console.log(''); }}
-                                                            placeholder="Program checkpoint"
-                                                            defaultValue={x.item}
-                                                        />
-                                                    </li>
-                                                )}
-                                            </ul>
+                                        <ul className="tags full-highlight">
+                                            {missionData.program.checkpoints.map((x, idx) =>
+                                                <li key={x.item}>
+                                                    <div className="input-group">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                                        <input type="checkbox" className="done-check" defaultChecked={x.done} />
+                                                    </div>
+                                                    <div className="input-group">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
+                                                        <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
+                                                    </div>
+                                                    
+                                                    <input type="text"
+                                                        id={`data-program-checkpoints-${idx}`}
+                                                        onChange={() => { console.log(''); }}
+                                                        placeholder="Program checkpoint"
+                                                        defaultValue={x.item}
+                                                    />
+                                                </li>
+                                            )}
+                                        </ul>
                                     </>
                                 :
                                     <>
-                                        {data.program.description}
+                                        {missionData.program.description}
 
                                         <ul className="tags full-highlight">
-                                            {data.program.checkpoints.map((x, idx) => 
+                                            {missionData.program.checkpoints.map((x, idx) => 
                                                 <li key={idx} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
                                                     <span>{x.item}</span>
                                                 </li>
