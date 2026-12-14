@@ -22,18 +22,26 @@ export default function Start () {
     const [selectedProgramCheckpoint, setSelectedProgramCheckpoint] = useState<ProgramCheckpoint | null>(data.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null);
 
     const saveDataGoLive = () => {
-        const allInputs = Array.from(document.querySelectorAll('input'));
-        // for (const input of allInputs) {
-        //     // console.log(input.value);
-        //     console.log(input.id)
-        // }
-
+        const allInputs = Array.from(document.querySelectorAll('input[id*="data-"]'));
         let newData = data;
-        newData.mission.title = allInputs.find(x => x.id === 'mission-title')?.value || '';
-        newData.mission.subtitle = allInputs.find(x => x.id === 'mission-subtitle')?.value || '';
+        
+        for (const input of allInputs) {
+            // console.log(input.value);
+            const props = input.id.replace('data-', '').split('-');
+            let step = data;
+            for (const prop of props) {
+                step = step[prop] // this errors in ts. probably lack of object form. maybe variable property issue.
+            }
 
-        newData.program.title = allInputs.find(x => x.id === 'program-title')?.value || '';
-        newData.program.description = allInputs.find(x => x.id === 'program-description')?.value || '';
+            //
+
+        }
+
+        // newData.mission.title = allInputs.find(x => x.id === 'mission-title')?.value || '';
+        // newData.mission.subtitle = allInputs.find(x => x.id === 'mission-subtitle')?.value || '';
+
+        // newData.program.title = allInputs.find(x => x.id === 'program-title')?.value || '';
+        // newData.program.description = allInputs.find(x => x.id === 'program-description')?.value || '';
     }
 
     return (
@@ -49,7 +57,7 @@ export default function Start () {
                             <span className="block-title">
                                 { editing ? 
                                     <input
-                                        id="program-title"
+                                        id="data-program-title"
                                         onChange={() => { console.log(''); }}
                                         placeholder="Program name"
                                         defaultValue={data.program.title || ''}
@@ -62,7 +70,7 @@ export default function Start () {
                                 { editing ?
                                     <>
                                         <input
-                                            id="program-description"
+                                            id="data-program-description"
                                             onChange={() => { console.log(''); }}
                                             placeholder="Program description"
                                             defaultValue={data.program.description || ''}
@@ -81,7 +89,7 @@ export default function Start () {
                                                         </div>
                                                         
                                                         <input type="text"
-                                                            id={`program-checkpoints-${idx}`}
+                                                            id={`data-program-checkpoints-${idx}`}
                                                             onChange={() => { console.log(''); }}
                                                             placeholder="Program checkpoint"
                                                             defaultValue={x.item}
@@ -145,7 +153,7 @@ export default function Start () {
                                                         <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
                                                     </div>
                                                     
-                                                    <input type="text" id={`objectives-${idx}`} defaultValue={x.item} />
+                                                    <input type="text" id={`data-objectives-${idx}`} defaultValue={x.item} />
                                                 </li>
                                             )}
 
@@ -160,7 +168,7 @@ export default function Start () {
                                                             <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
                                                         </div>
 
-                                                        <input type="text" id={`objectives-${idx}`} defaultValue={""} />
+                                                        <input type="text" id={`data-objectives-${idx}`} defaultValue={""} />
                                                     </li>
                                                 )
                                             }
@@ -182,7 +190,7 @@ export default function Start () {
                         <span className="game-title">
                             { editing ? 
                                 <input
-                                    id="mission-title"
+                                    id="data-mission-title"
                                     onChange={() => {console.log('')}}
                                     placeholder="Stream title"
                                     defaultValue={data.mission.title || ''}
@@ -194,7 +202,7 @@ export default function Start () {
                         <span className="sub-info">
                             { editing ? 
                                 <input
-                                    id="mission-subtitle"
+                                    id="data-mission-subtitle"
                                     onChange={() => {console.log('')}}
                                     placeholder="Stream subtitle"
                                     defaultValue={data.mission.subtitle || ''}
