@@ -336,6 +336,10 @@ hr {
             font-family: var(--barlow);
             font-size: 45px;
         }
+
+        .sub-info {
+            margin-top: 4px;
+        }
     }
 }
 
@@ -434,8 +438,8 @@ input#program-title {
     font-size: 22px;
 }
 
-input#program-desc {
-    font-size: 18px;
+input#program-description {
+    font-size: 16px;
 }
 
 input[type="checkbox"] {
@@ -452,9 +456,18 @@ input[type="checkbox"] {
     row-gap: 2px;
 }
 
-ul.tags.full-highlight.editing li {
+.editing ul.tags.full-highlight li {
     padding-inline-start: 0px;
-    font-size: 16px;
+    font-size: 14px;
+
+    &::before {
+        display: none;
+    }
+
+    &.in-progress {
+        color: inherit;
+        background-color: inherit;
+    }
 
     &:not(:first-child) svg {
         display: none;
@@ -463,4 +476,8 @@ ul.tags.full-highlight.editing li {
     &:first-child svg {
         margin-top: -16px;
     }
+}
+
+.editing .game-title input {
+    font-size: 32px;
 }

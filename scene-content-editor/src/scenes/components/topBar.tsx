@@ -1,4 +1,4 @@
-export default function TopBar(props: {status: string}) {
+export default function TopBar(props: {status: string, editing: boolean, startScene: () => void }) {
     return (
         <div className="top-bar">
             <div className="identity">
@@ -21,28 +21,28 @@ export default function TopBar(props: {status: string}) {
                             L 12,835   Q -48,835 -18,783 Z"
                             fill="#000000"
                             stroke="#4A1A1E"
-                            stroke-width="6"
+                            strokeWidth="6"
                         />
 
                         <image
                             href="./assets/patch/patch-lines.png"
                             x="250px" y="370px" width="420" height="420"
-                            clip-path="url(#patch-inside)"
+                            clipPath="url(#patch-inside)"
                         />
 
-                        <g fill="none" stroke="#F7E8E4" stroke-linejoin="round">
-                            <polygon points="450,60 870,790 30,790" stroke-width="14" />
-                            <polygon points="450,211 740,715 160,715" stroke-width="10" />
+                        <g fill="none" stroke="#F7E8E4" strokeLinejoin="round">
+                            <polygon points="450,60 870,790 30,790" strokeWidth="14" />
+                            <polygon points="450,211 740,715 160,715" strokeWidth="10" />
                         </g>
 
                         <g
-                            font-family="'Barlow Condensed', sans-serif"
-                            font-weight="700"
-                            font-size="48"
-                            letter-spacing="8"
+                            fontFamily="'Barlow Condensed', sans-serif"
+                            fontWeight="700"
+                            fontSize="48"
+                            letterSpacing="8"
                             fill="#F7E8E4"
-                            text-anchor="middle"
-                            dominant-baseline="middle"
+                            textAnchor="middle"
+                            dominantBaseline="middle"
                         >
                             <text><textPath href="#patch-left"   startOffset="50%"><tspan dy="10">HOLLYN</tspan></textPath></text>
                             <text><textPath href="#patch-right"  startOffset="50%"><tspan dy="10">BOOTH</tspan></textPath></text>
@@ -56,10 +56,20 @@ export default function TopBar(props: {status: string}) {
                 </div>
             </div>
 
-            <div className="status-indicator">
-                <div className="light"></div>
-                <span className="eyebrow text-white">{props.status}</span>
-            </div>
+            { props.editing ?
+                <div style={{ display: 'flex', gap: '20px' }}>
+                    <div className="status-indicator">
+                        <div className="light"></div>
+                        <span className="eyebrow text-white">{props.status}</span>
+                    </div>
+                    <button onClick={props.startScene} type="button" className="status-indicator eyebrow text-white" style={{ display: 'inline-block', background: 'transparent' }}>Start</button>
+                </div>
+            :
+                <div className="status-indicator">
+                    <div className="light"></div>
+                    <span className="eyebrow text-white">{props.status}</span>
+                </div>
+            }
         </div>
     )
 }

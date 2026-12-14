@@ -18,12 +18,27 @@ type ProgramCheckpoint = {
 }
 
 export default function Start () {
-    const [editing, setEditing] = useState<boolean>(false);
+    const [editing, setEditing] = useState<boolean>(true);
     const [selectedProgramCheckpoint, setSelectedProgramCheckpoint] = useState<ProgramCheckpoint | null>(data.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null);
 
+    const saveDataGoLive = () => {
+        const allInputs = Array.from(document.querySelectorAll('input'));
+        // for (const input of allInputs) {
+        //     // console.log(input.value);
+        //     console.log(input.id)
+        // }
+
+        let newData = data;
+        newData.mission.title = allInputs.find(x => x.id === 'mission-title')?.value || '';
+        newData.mission.subtitle = allInputs.find(x => x.id === 'mission-subtitle')?.value || '';
+
+        newData.program.title = allInputs.find(x => x.id === 'program-title')?.value || '';
+        newData.program.description = allInputs.find(x => x.id === 'program-description')?.value || '';
+    }
+
     return (
-        <div className="page-container">
-            <TopBar status="Pre-Launch" />
+        <div className={"page-container" + (editing ? ' editing' : '')}>
+            <TopBar status="Pre-Launch" editing={editing} startScene={() => { saveDataGoLive(); }} />
 
             <main>
 
@@ -35,7 +50,7 @@ export default function Start () {
                                 { editing ? 
                                     <input
                                         id="program-title"
-                                        onChange={() => {console.log('')}}
+                                        onChange={() => { console.log(''); }}
                                         placeholder="Program name"
                                         defaultValue={data.program.title || ''}
                                     />
@@ -47,15 +62,15 @@ export default function Start () {
                                 { editing ?
                                     <>
                                         <input
-                                            id="program-desc"
-                                            onChange={() => {console.log('')}}
+                                            id="program-description"
+                                            onChange={() => { console.log(''); }}
                                             placeholder="Program description"
                                             defaultValue={data.program.description || ''}
                                         />
 
-                                            <ul className="tags full-highlight editing">
-                                                {data.program.checkpoints.map(x =>
-                                                    <li>
+                                            <ul className="tags full-highlight">
+                                                {data.program.checkpoints.map((x, idx) =>
+                                                    <li key={x.item}>
                                                         <div className="input-group">
                                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
                                                             <input type="checkbox" className="done-check" defaultChecked={x.done} />
@@ -66,7 +81,8 @@ export default function Start () {
                                                         </div>
                                                         
                                                         <input type="text"
-                                                            onChange={() => {console.log('')}}
+                                                            id={`program-checkpoints-${idx}`}
+                                                            onChange={() => { console.log(''); }}
                                                             placeholder="Program checkpoint"
                                                             defaultValue={x.item}
                                                         />
@@ -79,8 +95,10 @@ export default function Start () {
                                         {data.program.description}
 
                                         <ul className="tags full-highlight">
-                                            {data.program.checkpoints.map(x => 
-                                                <li className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><span>{x.item}</span></li>
+                                            {data.program.checkpoints.map((x, idx) => 
+                                                <li key={idx} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
+                                                    <span>{x.item}</span>
+                                                </li>
                                             )}
                                         </ul>
                                     </>
@@ -99,13 +117,17 @@ export default function Start () {
                                     { !editing && selectedProgramCheckpoint ? 
                                         <>
                                             { selectedProgramCheckpoint.objectives.filter((x, idx) => idx <= 14).map((x, idx) => 
-                                                <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><span>{x.item}</span></li>
+                                                <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
+                                                    <span>{x.item}</span>
+                                                </li>
                                             )}
                                             { selectedProgramCheckpoint.objectives.length > 16 ?
                                                 <li><span>. . .</span></li>
                                             :
                                                 selectedProgramCheckpoint.objectives.filter((x, idx) => idx === 15).map((x, idx) => 
-                                                    <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><span>{x.item}</span></li>
+                                                    <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
+                                                        <span>{x.item}</span>
+                                                    </li>
                                                 )
                                             }
                                         </>
@@ -113,32 +135,37 @@ export default function Start () {
                                     : editing && selectedProgramCheckpoint ?
                                         <>
                                             { selectedProgramCheckpoint.objectives.filter((x, idx) => idx <= 15).map((x, idx) => 
-                                                <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><input type="text" defaultValue={x.item} /></li>
+                                                <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
+                                                    <div className="input-group">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                                        <input type="checkbox" className="done-check" defaultChecked={x.done} />
+                                                    </div>
+                                                    <div className="input-group">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
+                                                        <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
+                                                    </div>
+                                                    
+                                                    <input type="text" id={`objectives-${idx}`} defaultValue={x.item} />
+                                                </li>
                                             )}
 
                                             { (Array(16 - selectedProgramCheckpoint.objectives.length)).map((x, idx) => 
-                                                    <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}><input type="text" defaultValue={""} /></li>
+                                                    <li key={x.item} className={x.done ? "completed" : x.in_progress ? "in-progress" : ""}>
+                                                        <div className="input-group">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                                            <input type="checkbox" className="done-check" defaultChecked={x.done} />
+                                                        </div>
+                                                        <div className="input-group">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#fff" d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
+                                                            <input type="checkbox" className="in-progress-check" defaultChecked={x.in_progress} />
+                                                        </div>
+
+                                                        <input type="text" id={`objectives-${idx}`} defaultValue={""} />
+                                                    </li>
                                                 )
                                             }
                                         </>
                                     : null }
-
-                                    {/* <li className="completed"><span>Valus</span></li>
-                                    <li className="completed"><span>Quadratus</span></li>
-                                    <li className="completed"><span>Gaius</span></li>
-                                    <li className="in-progress"><span>Phaedra</span></li>
-                                    <li><span>Avion</span></li>
-                                    <li><span>Barba</span></li>
-                                    <li><span>Hydrus</span></li>
-                                    <li><span>Kuromori</span></li>
-                                    <li><span>Basaran</span></li>
-                                    <li><span>Dirge</span></li>
-                                    <li><span>Celosia</span></li>
-                                    <li><span>Pelagia</span></li>
-                                    <li><span>Phalanx</span></li>
-                                    <li><span>Cenobia</span></li>
-                                    <li><span>Argus</span></li>
-                                    <li><span>Malus</span></li> */}
                                 </ul>
                             </span>
                         </div>
@@ -152,8 +179,30 @@ export default function Start () {
 
                     <div className="mission-info boxed">
                         <span className="eyebrow">Today's Mission</span>
-                        <span className="game-title">[Game!!!]</span>
-                        <span className="sub-info"></span>
+                        <span className="game-title">
+                            { editing ? 
+                                <input
+                                    id="mission-title"
+                                    onChange={() => {console.log('')}}
+                                    placeholder="Stream title"
+                                    defaultValue={data.mission.title || ''}
+                                />
+                            :
+                                <>{data.mission.title}</>
+                            }
+                        </span>
+                        <span className="sub-info">
+                            { editing ? 
+                                <input
+                                    id="mission-subtitle"
+                                    onChange={() => {console.log('')}}
+                                    placeholder="Stream subtitle"
+                                    defaultValue={data.mission.subtitle || ''}
+                                />
+                            :
+                                <>{data.mission.subtitle}</>
+                            }
+                        </span>
                     </div>
 
                 </div>
