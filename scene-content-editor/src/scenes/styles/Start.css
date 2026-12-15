@@ -137,6 +137,7 @@ main {
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
+    gap: 20px;  
 }
 
 ul.list-wrap {
@@ -269,7 +270,7 @@ hr {
 /** left column **/
 
 .left-column {
-    width: 400px;
+    width: 420px;
     height: 100%;
 
     .program-info {
@@ -339,6 +340,7 @@ hr {
 
         .sub-info {
             margin-top: 4px;
+            font-family: var(--jet-brains);
         }
     }
 }
@@ -432,6 +434,7 @@ input {
     width: 100%;
     padding: 4px 8px;
     /* text-wrap: wrap; // this isnt really working. it's fine as is for now. */
+    font-family: inherit;
 }
 
 input#program-title {
