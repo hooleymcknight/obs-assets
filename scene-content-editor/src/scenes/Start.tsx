@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import TopBar from './components/topBar';
 import './styles/Start.css';
 
+import boothCam from '../../public/assets/Booth-preflight.mp4';
 import data from './data/start.json';
 
 const MAX_OBJECTIVES = 16;
@@ -33,10 +34,26 @@ type ProgramCheckpoint = {
     objectives: Objective[];
 }
 
+const countdownMs = (mins: number) => mins * 60 * 1000;
+// const getMins = (ms: number) => Math.floor(ms / 1000 / 60);
+// const getSecs = (ms: number) => Math.floor(ms / 1000) % 60;
+
+const formatTime = (ms: number) => {
+  const totalSeconds = Math.ceil(Math.max(0, ms) / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  const formattedMins = minutes.toString().padStart(2, '0');
+  const formattedSecs = seconds.toString().padStart(2, '0');
+
+  return `${formattedMins}:${formattedSecs}`;
+}
+
 export default function Start () {
     const [missionData, setMissionData] = useState<StartData>(data);
     const [editing, setEditing] = useState<boolean>(true);
-    const [remainingTime, setRemainingTime] = useState<number>(0);
+    const [customObjective, setCustomObjective] = useState<string>('');
+    const [remainingTime, setRemainingTime] = useState<number>(countdownMs(COUNTDOWN_MINS));
     const streamStartTime = useRef<number>(0);
 
     const selectedProgramCheckpoint = missionData.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null;
@@ -81,7 +98,6 @@ export default function Start () {
         const jsonText: string = JSON.stringify(missionData, null, 4);
         await writeTextFile('start.json', jsonText, { baseDir: BaseDirectory.AppData });
         setEditing(false);
-        // streamStartTime.current = new Date()
     }
 
     useEffect(() => {
@@ -95,6 +111,22 @@ export default function Start () {
 
         loadSavedData();
     }, []);
+
+    useEffect(() => {
+        if (!editing) {
+            streamStartTime.current = (new Date()).getTime() + (countdownMs(COUNTDOWN_MINS));
+
+            const timer = setInterval(() => {
+                setRemainingTime(streamStartTime.current - Date.now());
+            }, 250);
+
+            document.querySelector('video')?.play();
+
+            return () => {
+                clearInterval(timer);
+            }
+        }
+    }, [editing]);
 
     return (
         <div className={"page-container" + (editing ? ' editing' : '')}>
@@ -193,6 +225,18 @@ export default function Start () {
                             <span className="eyebrow">Objectives</span>
                             <span className="block-desc">
 
+                                { !selectedProgramCheckpoint ? 
+                                    editing ?
+                                        <input type="text"
+                                            id={`data-custom-objective`} value={customObjective}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                                setCustomObjective(e.target.value);
+                                            }}
+                                        />
+                                    :
+                                        <p>{customObjective.length ? customObjective : 'No objectives have been selected for today\'s mission.'}</p>
+                                : null }
+
                                 <ul className="tags full-highlight list-wrap">
                                     { !editing && selectedProgramCheckpoint ? 
                                         <>
@@ -285,7 +329,7 @@ export default function Start () {
                 <div className="center-column">
                     <span className="eyebrow">T-Minus</span>
                     <span className="countdown">
-                        <span id="countdown--min">{COUNTDOWN_MINS}</span>:<span id="countdown--sec">00</span>
+                        <span id="countdown--min">{formatTime(remainingTime)}</span>
                     </span>
                     <span className="countdown-caption">Running pre-flight checks<span className="dot-dot-dot">...</span></span>
 
@@ -338,7 +382,10 @@ export default function Start () {
                         </div>
 
                         <div className="crew-cam">
-
+                            <video loop width="505" height="505">
+                                <source src={boothCam} type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
                         </div>
 
                         <div className="crew-bottom">
