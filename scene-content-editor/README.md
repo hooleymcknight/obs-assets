@@ -10,4 +10,6 @@ This template should help get you started developing with Tauri, React and Types
 ## Next Updates:
 
 - manage width of timer mins input on edit screen
+    - should be fixed but needs tested on a full size laptop/monitor
 - manage width of Booth cam-- keep it square w/ aspect-ratio
+    - it's gonna expand the video for onw so this is an improvement, but I should still come back and 1:1 this later.
