@@ -7,7 +7,7 @@ import boothCam from '../../public/assets/Booth-preflight.mp4';
 import data from './data/start.json';
 
 const MAX_OBJECTIVES = 16;
-const COUNTDOWN_MINS = 10;
+const DEFAULT_COUNTDOWN_MINS = 10;
 
 type StartData = {
     mission: {
@@ -53,7 +53,8 @@ export default function Start () {
     const [missionData, setMissionData] = useState<StartData>(data);
     const [editing, setEditing] = useState<boolean>(true);
     const [customObjective, setCustomObjective] = useState<string>('');
-    const [remainingTime, setRemainingTime] = useState<number>(countdownMs(COUNTDOWN_MINS));
+    const [countdownMins, setCountdownMins] = useState<number>(DEFAULT_COUNTDOWN_MINS);
+    const [remainingTime, setRemainingTime] = useState<number>(countdownMs(countdownMins));
     const streamStartTime = useRef<number>(0);
 
     const selectedProgramCheckpoint = missionData.program.checkpoints.filter(x => !x.done && x.in_progress)?.[0] || null;
@@ -114,7 +115,7 @@ export default function Start () {
 
     useEffect(() => {
         if (!editing) {
-            streamStartTime.current = (new Date()).getTime() + (countdownMs(COUNTDOWN_MINS));
+            streamStartTime.current = (new Date()).getTime() + (countdownMs(countdownMins));
 
             const timer = setInterval(() => {
                 setRemainingTime(streamStartTime.current - Date.now());
@@ -329,7 +330,16 @@ export default function Start () {
                 <div className="center-column">
                     <span className="eyebrow">T-Minus</span>
                     <span className="countdown">
-                        <span id="countdown--min">{formatTime(remainingTime)}</span>
+                        { !editing ? 
+                            <span id="countdown--min">{formatTime(remainingTime)}</span>
+                        :
+                            <span>
+                                <input type="text" id="countdown--min"
+                                    value={countdownMins}
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setCountdownMins(Number(e.target.value))}}
+                                />
+                            </span>
+                        }
                     </span>
                     <span className="countdown-caption">Running pre-flight checks<span className="dot-dot-dot">...</span></span>
 
