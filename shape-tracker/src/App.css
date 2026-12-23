@@ -46,6 +46,13 @@
   justify-content: center;
 }
 
+.col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
@@ -72,6 +79,11 @@ button {
   background-color: #ffffff;
   transition: border-color 0.25s;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+input {
+    padding: 0;
+    box-shadow: none;
 }
 
 button {
